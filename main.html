@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Irfan Afifi | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #1e1e1e;
+            --sidebar-bg: #252526;
+            --activity-bg: #333333;
+            --text-color: #d4d4d4;
+            --accent: #007acc;
+            --comment: #6a9955;
+            --tag: #569cd6;
+            --attr: #9cdcfe;
+            --string: #ce9178;
+            --func: #dcdcaa;
+            --keyword: #c586c0;
+            --class-name: #4ec9b0;
+        }
+
+        body {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            cursor: default;
+        }
+
+        .mono {
+            font-family: 'Fira Code', 'Consolas', monospace;
+        }
+
+        /* Syntax Highlighting Classes */
+        .s-tag {
+            color: var(--tag);
+        }
+
+        .s-attr {
+            color: var(--attr);
+        }
+
+        .s-str {
+            color: var(--string);
+        }
+
+        .s-cmt {
+            color: var(--comment);
+        }
+
+        .s-kwd {
+            color: var(--keyword);
+        }
+
+        .s-func {
+            color: var(--func);
+        }
+
+        .s-class {
+            color: var(--class-name);
+        }
+
+        /* Navigation Items */
+        .nav-item {
+            border-left: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .nav-item.active {
+            border-left-color: var(--accent);
+            background-color: #37373d;
+            color: white;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #2a2d2e;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #1e1e1e;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 14px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #424242;
+            border: 4px solid #1e1e1e;
+            background-clip: padding-box;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4f4f4f;
+        }
+
+        /* Photo Frame Styles */
+        .cyber-frame {
+            position: relative;
+            background: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 4px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cyber-frame:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Project Card */
+        .project-card {
+            background-color: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--class-name);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Language Toggle */
+        .lang-en {
+            display: none;
+        }
+
+        /* Interactive Tags */
+        .interactive-tag {
+            transition: all 0.2s ease;
+        }
+
+        .interactive-tag:hover {
+            background-color: #2a2d2e;
+            border-color: var(--tag);
+            color: var(--tag);
+        }
+    </style>
+</head>
+
+<body class="overflow-x-hidden">
+
+    <!-- HEADER TITLE BAR -->
+    <header
+        class="fixed top-0 w-full z-50 px-4 py-2 flex justify-center items-center top-bar text-[11px] select-none border-b border-[#3c3c3c] bg-[#1e1e1e]">
+        <div class="text-[#cccccc] font-medium tracking-wide">
+            Muhammad_Irfan_Afifi_Portofolio - Visual Studio Code
+        </div>
+        <div class="absolute right-4 flex items-center gap-3">
+            <!-- Language Toggle Button -->
+            <button id="langToggleBtn"
+                class="bg-[#007acc] text-white px-2 py-0.5 rounded hover:bg-[#005999] transition-colors font-sans text-[10px] font-bold"
+                title="Ubah Bahasa / Toggle Language">
+                EN
+            </button>
+            <div id="clock" class="text-gray-400 font-medium">00:00:00</div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative flex flex-col justify-center pt-32 pb-16 overflow-hidden">
+
+        <div class="max-w-6xl mx-auto px-6 md:px-12 w-full relative z-10 flex flex-col lg:flex-row items-center gap-16">
+            <!-- Text Content -->
+            <div class="lg:w-2/3 text-left w-full space-y-4">
+
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 tracking-tight flex flex-wrap items-center gap-3">
+                    <span class="s-tag text-3xl md:text-4xl">&lt;h1&gt;</span>
+                    <span class="text-white">Muhammad Irfan Afifi</span>
+                    <span class="s-tag text-3xl md:text-4xl">&lt;/h1&gt;</span>
+                </h1>
+
+                <p class="text-sm md:text-base">
+                    <span class="s-tag">&lt;p</span> <span class="s-attr">class</span><span class="s-kwd">=</span><span
+                        class="s-str">"role"</span><span class="s-tag">&gt;</span><span class="text-[#cccccc]">Creative
+                        Technologist</span><span class="s-tag">&lt;/p&gt;</span>
+                </p>
+
+                <div class="text-[#cccccc] text-sm md:text-base leading-relaxed">
+                    <span class="s-tag">&lt;p</span> <span class="s-attr">id</span><span class="s-kwd">=</span><span
+                        class="s-str">"bio"</span><span class="s-tag">&gt;</span><br>
+                    <span class="pl-8 block mt-2 mb-2 max-w-xl">
+                        <span class="lang-id">Membangun jembatan antara imajinasi manusia dan eksekusi digital melalui
+                            kode yang elegan dan desain yang bermakna.</span>
+                        <span class="lang-en">Building bridges between human imagination and digital execution through
+                            elegant code and meaningful design.</span>
+                    </span>
+                    <span class="s-tag">&lt;/p&gt;</span>
+                </div>
+
+                <div class="flex flex-wrap justify-start gap-4 items-center pt-4">
+                    <a href="#projects"
+                        class="px-4 py-2 bg-[#0e639c] text-white hover:bg-[#1177bb] transition-all duration-300 shadow-lg text-sm flex items-center gap-2 group">
+                        <span
+                            class="s-tag text-blue-300 opacity-70 group-hover:opacity-100 transition-opacity">&lt;button&gt;</span>
+                        <span class="lang-id font-sans font-medium">Lihat Karya</span><span
+                            class="lang-en font-sans font-medium">View Works</span>
+                        <span
+                            class="s-tag text-blue-300 opacity-70 group-hover:opacity-100 transition-opacity">&lt;/button&gt;</span>
+                    </a>
+                    <div
+                        class="flex items-center gap-2 px-4 py-2 bg-[#252526] border border-[#3c3c3c] text-xs md:text-sm hover:border-[#4ec9b0] transition-colors cursor-default">
+                        <span class="s-kwd">const</span> <span class="s-attr">status</span> <span class="s-kwd">=</span>
+                        <span class="s-str">'AVAILABLE_FOR_HIRE'</span><span class="text-[#cccccc]">;</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHOTO SLOT -->
+            <div class="lg:w-1/3 flex justify-center w-full">
+                <div class="relative group">
+                    <div
+                        class="cyber-frame w-64 h-80 md:w-[280px] md:h-[380px] flex items-center justify-center bg-[#1e1e1e] p-1">
+                        <!-- Ganti URL gambar di bawah dengan foto kamu -->
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800"
+                            alt="Profile"
+                            class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500">
+
+                        <!-- Overlay Glass Tag -->
+                        <div
+                            class="absolute bottom-4 right-4 bg-[#252526] px-3 py-1.5 text-[10px] border border-[#3c3c3c] shadow-lg opacity-80 group-hover:opacity-100 transition-opacity">
+                            <span class="s-tag">&lt;img</span> <span class="s-attr">src</span><span
+                                class="s-kwd">=</span><span class="s-str">"profile.jpg"</span><span
+                                class="s-tag">&gt;</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TWO COLUMN LAYOUT -->
+    <div class="max-w-6xl mx-auto px-6 md:px-12 flex flex-col lg:flex-row gap-12 pb-32">
+
+        <!-- LEFT SIDE: Sticky Nav & Profile -->
+        <aside
+            class="lg:w-[260px] lg:sticky lg:top-24 flex-shrink-0 flex flex-col bg-[#252526] border border-[#3c3c3c] text-sm overflow-hidden z-20"
+            style="height: fit-content; min-height: 400px;">
+            <div
+                class="px-4 py-2 uppercase text-[10px] tracking-widest text-[#cccccc] font-semibold border-b border-[#3c3c3c] bg-[#252526]">
+                EXPLORER
+            </div>
+
+            <div class="p-4 flex-1">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 overflow-hidden border border-[#3c3c3c]">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200"
+                            alt="Small Profile" class="w-full h-full object-cover">
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-[#cccccc] text-xs mb-0.5">M. Irfan Afifi</h2>
+                        <p class="text-[9px] text-[#4ec9b0] uppercase tracking-widest font-semibold">INTERFACE ENGINEER
+                        </p>
+                    </div>
+                </div>
+
+                <div>
+                    <div
+                        class="text-[10px] text-[#cccccc] mb-2 flex items-center gap-1 font-semibold hover:text-white cursor-pointer transition-colors uppercase tracking-wider">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                        PORTOFOLIO
+                    </div>
+                    <nav class="space-y-0.5 ml-1">
+                        <a href="#home" class="nav-item flex items-center gap-2 py-1 px-2 text-[#cccccc] active"
+                            data-section="home">
+                            <svg class="w-4 h-4 text-[#569cd6] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0L24 12l-12 12L0 12 12 0zm0 2.828L2.828 12 12 21.172 21.172 12 12 2.828z" />
+                            </svg>
+                            <span class="lang-id truncate text-xs">beranda.html</span><span
+                                class="lang-en truncate text-xs">index.html</span>
+                        </a>
+                        <a href="#about" class="nav-item flex items-center gap-2 py-1 px-2 text-[#cccccc]"
+                            data-section="about">
+                            <!-- //fwfw -->
+                            <svg class="w-4 h-4 text-[#ce9178] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0L24 12l-12 12L0 12 12 0zm0 2.828L2.828 12 12 21.172 21.172 12 12 2.828z" />
+                            </svg>
+                            <span class="lang-id truncate text-xs">tentang.md</span><span
+                                class="lang-en truncate text-xs">about.md</span>
+                        </a>
+                        <a href="#projects" class="nav-item flex items-center gap-2 py-1 px-2 text-[#cccccc]"
+                            data-section="projects">
+                            <svg class="w-4 h-4 text-[#dcdcaa] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0L24 12l-12 12L0 12 12 0zm0 2.828L2.828 12 12 21.172 21.172 12 12 2.828z" />
+                            </svg>
+                            <span class="lang-id truncate text-xs">proyek.json</span><span
+                                class="lang-en truncate text-xs">projects.json</span>
+                        </a>
+                        <a href="#skills" class="nav-item flex items-center gap-2 py-1 px-2 text-[#cccccc]"
+                            data-section="skills">
+                            <svg class="w-4 h-4 text-[#4ec9b0] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 0L24 12l-12 12L0 12 12 0zm0 2.828L2.828 12 12 21.172 21.172 12 12 2.828z" />
+                            </svg>
+                            <span class="lang-id truncate text-xs">keahlian.css</span><span
+                                class="lang-en truncate text-xs">skills.css</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="px-4 py-3 border-t border-[#3c3c3c] flex gap-4 bg-[#252526] mt-auto">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors" title="GitHub">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                    </svg>
+                </a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors" title="LinkedIn">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                </a>
+            </div>
+        </aside>
+
+        <!-- RIGHT SIDE: Scrollable Content -->
+        <main class="flex-1 space-y-24">
+
+            <!-- Section: About -->
+            <section id="about" class="pt-2">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <span class="s-tag">&lt;h2&gt;</span>
+                    <span class="text-white"><span class="lang-id">Tentang Saya</span><span class="lang-en">About
+                            Me</span></span>
+                    <span class="s-tag">&lt;/h2&gt;</span>
+                </h3>
+                <div
+                    class="space-y-4 text-[#cccccc] text-sm leading-relaxed pl-6 border-l border-[#3c3c3c] hover:border-[#569cd6] transition-colors duration-300">
+                    <p>
+                        <span class="s-tag">&lt;p&gt;</span><br>
+                        <span class="lang-id">Halo, saya <span class="s-str">"Muhammad Irfan Afifi"</span>. Perjalanan
+                            saya di dunia teknologi dimulai dengan rasa penasaran tentang bagaimana barisan kode bisa
+                            menciptakan emosi dan pengalaman pengguna yang luar biasa.</span>
+                        <span class="lang-en">Hello, I'm <span class="s-str">"Muhammad Irfan Afifi"</span>. My journey
+                            in the tech world began with a curiosity about how lines of code can create incredible
+                            emotions and user experiences.</span>
+                        <br><span class="s-tag">&lt;/p&gt;</span>
+                    </p>
+                    <p>
+                        <span class="s-tag">&lt;p&gt;</span><br>
+                        <span class="lang-id">Hari ini, saya fokus membangun <span class="s-class">arsitektur frontend
+                                yang tangguh</span> dan desain yang tidak hanya indah secara visual, tapi juga memiliki
+                            aksesibilitas tinggi bagi setiap orang.</span>
+                        <span class="lang-en">Today, I focus on building <span class="s-class">robust frontend
+                                architecture</span> and designs that are not only visually beautiful but also highly
+                            accessible to everyone.</span>
+                        <br><span class="s-tag">&lt;/p&gt;</span>
+                    </p>
+                    <div class="pt-6 flex items-start gap-4 flex-wrap">
+                        <div
+                            class="px-6 py-4 bg-[#252526] border border-[#3c3c3c] rounded hover:border-[#dcdcaa] transition-all duration-300 transform hover:-translate-y-1 shadow-sm min-w-[120px]">
+                            <span class="block text-2xl font-bold text-[#dcdcaa] mb-1">4+</span>
+                            <span class="text-[9px] uppercase text-gray-500 tracking-widest"><span class="lang-id">TAHUN
+                                    EXP</span><span class="lang-en">YEARS EXP</span></span>
+                        </div>
+                        <div
+                            class="px-6 py-4 bg-[#252526] border border-[#3c3c3c] rounded hover:border-[#dcdcaa] transition-all duration-300 transform hover:-translate-y-1 shadow-sm min-w-[140px]">
+                            <span class="block text-2xl font-bold text-[#dcdcaa] mb-1">20+</span>
+                            <span class="text-[9px] uppercase text-gray-500 tracking-widest"><span
+                                    class="lang-id">PROYEK SELESAI</span><span class="lang-en">PROJECTS
+                                    DONE</span></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Projects -->
+            <section id="projects" class="space-y-8">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <span class="s-tag">&lt;h2&gt;</span>
+                    <span class="text-white"><span class="lang-id">Karya Terpilih</span><span class="lang-en">Selected
+                            Works</span></span>
+                    <span class="s-tag">&lt;/h2&gt;</span>
+                </h3>
+
+                <div
+                    class="grid grid-cols-1 gap-6 pl-6 border-l border-[#3c3c3c] hover:border-[#4ec9b0] transition-colors duration-300">
+                    <!-- Project 1 -->
+                    <div class="project-card relative p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] text-[#569cd6] bg-[#569cd6]/10 px-2 py-1 rounded font-sans">Web
+                                Application</span>
+                            <span class="text-gray-500 text-[10px]">2024</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-[#4ec9b0]">Flux Analytics Dashboard</h4>
+                        <p class="text-[#cccccc] mb-6 text-xs leading-relaxed">
+                            <span class="lang-id">Platform analisis real-time dengan integrasi WebSockets dan
+                                visualisasi data yang kompleks untuk perusahaan SaaS global.</span>
+                            <span class="lang-en">Real-time analytics platform with WebSockets integration and complex
+                                data visualization for a global SaaS company.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="interactive-tag text-[10px] border border-[#3c3c3c] px-2 py-1 rounded bg-[#1e1e1e] text-[#ce9178]">"React"</span>
+                            <span
+                                class="interactive-tag text-[10px] border border-[#3c3c3c] px-2 py-1 rounded bg-[#1e1e1e] text-[#ce9178]">"D3.js"</span>
+                            <span
+                                class="interactive-tag text-[10px] border border-[#3c3c3c] px-2 py-1 rounded bg-[#1e1e1e] text-[#ce9178]">"Supabase"</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="project-card relative p-6 cursor-pointer">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] text-[#c586c0] bg-[#c586c0]/10 px-2 py-1 rounded font-sans">Brand
+                                Identity</span>
+                            <span class="text-gray-500 text-[10px]">2023</span>
+                        </div>
+                        <h4 class="text-lg font-bold mb-2 text-[#4ec9b0]">Ethereal E-Commerce</h4>
+                        <p class="text-[#cccccc] mb-6 text-xs leading-relaxed">
+                            <span class="lang-id">Toko online mewah dengan pengalaman navigasi "frictionless" dan
+                                animasi mikro yang dikembangkan khusus menggunakan Framer Motion.</span>
+                            <span class="lang-en">Luxury online store with a "frictionless" navigation experience and
+                                micro-animations specifically developed using Framer Motion.</span>
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="interactive-tag text-[10px] border border-[#3c3c3c] px-2 py-1 rounded bg-[#1e1e1e] text-[#ce9178]">"Next.js"</span>
+                            <span
+                                class="interactive-tag text-[10px] border border-[#3c3c3c] px-2 py-1 rounded bg-[#1e1e1e] text-[#ce9178]">"Stripe"</span>
+                            <span
+                                class="interactive-tag text-[10px] border border-[#3c3c3c] px-2 py-1 rounded bg-[#1e1e1e] text-[#ce9178]">"Tailwind"</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Skills -->
+            <section id="skills" class="pb-16">
+                <h3 class="text-xl font-bold mb-6 flex items-center gap-3">
+                    <span class="s-tag">&lt;h2&gt;</span>
+                    <span class="text-white"><span class="lang-id">Keahlian</span><span
+                            class="lang-en">Skills</span></span>
+                    <span class="s-tag">&lt;/h2&gt;</span>
+                </h3>
+                <div
+                    class="grid grid-cols-1 sm:grid-cols-3 gap-4 pl-6 border-l border-[#3c3c3c] hover:border-[#c586c0] transition-colors duration-300">
+                    <div
+                        class="p-6 bg-[#252526] border border-[#3c3c3c] rounded flex flex-col items-center justify-center text-center hover:border-[#569cd6] transition-all duration-300 transform hover:-translate-y-1 shadow-sm">
+                        <div class="text-[#569cd6] mb-3 text-xl font-bold">
+                            <span class="s-tag">&lt;/&gt;</span>
+                        </div>
+                        <span class="text-[10px] text-[#cccccc]">Frontend Architecture</span>
+                    </div>
+                    <div
+                        class="p-6 bg-[#252526] border border-[#3c3c3c] rounded flex flex-col items-center justify-center text-center hover:border-[#4ec9b0] transition-all duration-300 transform hover:-translate-y-1 shadow-sm">
+                        <div class="text-[#4ec9b0] mb-3 text-xl font-bold">
+                            <span class="s-tag">{ }</span>
+                        </div>
+                        <span class="text-[10px] text-[#cccccc]">Database & API</span>
+                    </div>
+                    <div
+                        class="p-6 bg-[#252526] border border-[#3c3c3c] rounded flex flex-col items-center justify-center text-center hover:border-[#c586c0] transition-all duration-300 transform hover:-translate-y-1 shadow-sm">
+                        <div class="text-[#c586c0] mb-3 text-xl font-bold">
+                            <span class="s-tag">[*]</span>
+                        </div>
+                        <span class="text-[10px] text-[#cccccc]">UI/UX Design</span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Script at the bottom -->
+    <script>
+        // Real-time Clock
+        function updateClock() {
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ":" +
+                now.getMinutes().toString().padStart(2, '0') + ":" +
+                now.getSeconds().toString().padStart(2, '0');
+            const clockEl = document.getElementById('clock');
+            if (clockEl) clockEl.innerText = time;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Language Toggle Logic
+        let currentLang = 'id'; // default
+        const langToggleBtn = document.getElementById('langToggleBtn');
+        const elementsId = document.querySelectorAll('.lang-id');
+        const elementsEn = document.querySelectorAll('.lang-en');
+
+        function setLanguage(lang) {
+            if (lang === 'id') {
+                elementsId.forEach(el => el.style.display = 'inline');
+                elementsEn.forEach(el => el.style.display = 'none');
+                langToggleBtn.innerText = 'EN';
+            } else {
+                elementsId.forEach(el => el.style.display = 'none');
+                elementsEn.forEach(el => el.style.display = 'inline');
+                langToggleBtn.innerText = 'ID';
+            }
+            currentLang = lang;
+        }
+
+        langToggleBtn.addEventListener('click', () => {
+            if (currentLang === 'id') {
+                setLanguage('en');
+            } else {
+                setLanguage('id');
+            }
+        });
+
+        // Initialize language
+        setLanguage('id');
+
+        // Scroll Active Link & Effects
+        const sections = document.querySelectorAll('section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        window.addEventListener('scroll', () => {
+            let current = "";
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Click nav items to scroll
+        navItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = item.getAttribute('data-section');
+                const targetSection = document.getElementById(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 50,
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Smooth reveal on scroll with IntersectionObserver
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        // Add initial classes for animation
+        document.querySelectorAll('section > div, .project-card').forEach(el => {
+            el.classList.add('opacity-0', 'translate-y-8', 'transition-all', 'duration-700', 'ease-out');
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
